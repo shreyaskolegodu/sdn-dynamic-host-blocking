@@ -1,0 +1,57 @@
+#!/bin/bash
+# Startup script for Dynamic Host Blocking System
+
+echo "================================"
+echo "Starting Dynamic Host Blocker"
+echo "================================"
+
+# Terminal 1: POX Controller
+echo -e "\n[TERMINAL 1] Starting POX Controller..."
+echo "Run this in Terminal 1:"
+echo ""
+echo "cd ~/pox"
+echo "./pox.py log.level --DEBUG openflow.of_01 ext.dynamic_block"
+echo ""
+echo "Expected output:"
+echo "  INFO:dynamic_block:[INIT] Controller started..."
+echo "  INFO:dynamic_block:[READY] Dynamic Host Blocker ready..."
+echo ""
+
+# Terminal 2: Mininet Network
+echo -e "\n[TERMINAL 2] Starting Mininet Network..."
+echo "Run this in Terminal 2 (after POX is ready):"
+echo ""
+echo "sudo mn --topo single,4 \\"
+echo "  --controller remote,ip=127.0.0.1,port=6633 \\"
+echo "  --switch ovsk,protocols=OpenFlow10,failMode=secure \\"
+echo "  --mac"
+echo ""
+echo "Expected output:"
+echo "  *** Creating network"
+echo "  *** Starting 1 switches"
+echo "  mininet>"
+echo ""
+
+# Terminal 3: Monitoring (optional)
+echo -e "\n[TERMINAL 3] Monitor controller logs (optional)..."
+echo "Run this in Terminal 3 (anytime during demo):"
+echo ""
+echo "tail -f /tmp/dynamic_host_blocking.log"
+echo ""
+
+echo "================================"
+echo "Quick Test Sequence"
+echo "================================"
+echo ""
+echo "Inside Mininet CLI, run:"
+echo ""
+echo "1. pingall                          # Baseline: all connected"
+echo "2. h2 ping -c 4 h3                  # Normal traffic works"
+echo "3. h1 ping -f h2                    # Start attack (10+ seconds)"
+echo "   [Press Ctrl+C after ~10 sec]"
+echo "4. h1 ping -c 4 h2                  # SHOULD FAIL (blocked)"
+echo "5. sh ovs-ofctl -O OpenFlow10 dump-flows s1  # View DROP rule"
+echo "6. h2 ping -c 4 h3                  # Unaffected pair works"
+echo "7. sh sleep 35                      # Wait for rule timeout"
+echo "8. h1 ping -c 4 h2                  # SHOULD WORK (recovered)"
+echo ""
