@@ -319,41 +319,6 @@ sudo tcpdump -i s1-eth3 -w capture.pcap icmp
 
 ---
 
-## Troubleshooting
-
-### Q: No blocking happens
-
-**A:**
-
-- Ensure `failMode=secure` is set in Mininet command
-- Verify POX logs show "[INIT]" and "[READY]" messages
-- Check if switch actually connects: `INFO:dynamic_block:[CONNECT]`
-
-### Q: Controller disconnects
-
-**A:**
-
-- POX requires Python 3.6-3.9 (3.12 may have issues)
-- Install Python 3.9 if available
-- Ensure port 6633 is not in use: `lsof -i :6633`
-
-### Q: Flow table is empty
-
-**A:**
-
-- Flows auto-timeout after idle_timeout
-- Generate continuous traffic to keep flows: `h1 ping -f h2`
-- Or use `dump-flows --no-stats` to see all rules
-
-### Q: Blocking triggers too early/late
-
-**A:**
-
-- Edit THRESHOLD and TIME_WINDOW in controller
-- Restart POX and Mininet for changes to take effect
-
----
-
 ## References
 
 1. **Mininet Documentation:** https://mininet.org/overview/
@@ -380,25 +345,4 @@ sdn-dynamic-host-blocking/
 └── README.md                      # This file
 ```
 
----
 
-## Demo Checklist (for Viva)
-
-- [ ] POX controller starts without errors
-- [ ] Mininet connects and shows all hosts
-- [ ] Baseline pingall shows 0% loss
-- [ ] Normal traffic works (h2 ↔ h3)
-- [ ] Attack from h1 triggers detection logs in POX
-- [ ] Drop rule installed with correct priority and match
-- [ ] Blocked host (h1) gets 100% loss
-- [ ] Unaffected pair (h2 ↔ h3) still works during block
-- [ ] After 30s timeout, h1 can ping h2 again
-- [ ] DROP rule disappears after timeout
-- [ ] All events logged to /tmp/dynamic_host_blocking.log
-
----
-
-**Student:** [Your Name]  
-**Roll:** [Your Roll Number]  
-**Date:** [Submission Date]  
-**Submitted to:** [Instructor Name]
