@@ -325,7 +325,6 @@ sudo tcpdump -i s1-eth3 -w capture.pcap icmp
 2. **POX Controller:** https://github.com/noxrepo/pox
 3. **OpenFlow Specification:** https://opennetworking.org/
 4. **OVS Manual:** https://docs.openvswitch.org/
-5. **Reference Implementation:** https://github.com/NAVEEN4516/dynamic-host-blocker
 
 ---
 
