@@ -171,6 +171,10 @@ PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
 mininet> sh ovs-ofctl -O OpenFlow10 dump-flows s1
 cookie=0x0, duration=15s, table=0, n_packets=0, n_bytes=0,
 hard_timeout=30, priority=100, ip, nw_src=10.0.0.1, actions=drop
+
+or 
+# keep this running in another terminal while attack is running
+watch -n 0.5 'sudo ovs-ofctl -O OpenFlow10 dump-flows s1'
 ```
 
 ---
